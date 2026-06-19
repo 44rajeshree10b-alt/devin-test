@@ -26,6 +26,17 @@ const defaultProfile = {
   goal: 'Build products people actually enjoy using.',
 }
 
+const chartTooltipProps = {
+  contentStyle: {
+    background: 'rgba(15, 23, 44, 0.96)',
+    border: '1px solid rgba(182, 197, 255, 0.25)',
+    borderRadius: 12,
+    color: '#f8fbff',
+  },
+  labelStyle: { color: '#f8fbff' },
+  itemStyle: { color: '#7df6d5' },
+}
+
 export default function App() {
   const [draftProfile, setDraftProfile] = useState(defaultProfile)
   const [activeProfile, setActiveProfile] = useState(defaultProfile)
@@ -315,7 +326,7 @@ export default function App() {
                   <PolarAngleAxis dataKey="subject" tick={{ fill: '#e6e9f0', fontSize: 13 }} />
                   <PolarRadiusAxis angle={90} domain={[0, 100]} tick={{ fill: '#e6e9f0', fontSize: 12 }} />
                   <Radar name="Skills" dataKey="value" stroke="#7df6d5" fill="#7df6d5" fillOpacity={0.6} />
-                  <Tooltip />
+                  <Tooltip {...chartTooltipProps} cursor={{ stroke: 'rgba(182, 197, 255, 0.4)' }} />
                 </RadarChart>
               </div>
             </div>
@@ -345,7 +356,7 @@ export default function App() {
                   <CartesianGrid strokeDasharray="3 3" stroke="rgba(255, 255, 255, 0.12)" />
                   <XAxis dataKey="month" tick={{ fill: '#e6e9f0', fontSize: 12 }} stroke="rgba(255, 255, 255, 0.3)" />
                   <YAxis domain={[0, 100]} tick={{ fill: '#e6e9f0', fontSize: 12 }} stroke="rgba(255, 255, 255, 0.3)" />
-                  <Tooltip />
+                  <Tooltip {...chartTooltipProps} cursor={{ fill: 'rgba(182, 197, 255, 0.08)' }} />
                   <Bar dataKey="readiness" fill="#2563eb" radius={[8, 8, 0, 0]} />
                 </BarChart>
               </div>
